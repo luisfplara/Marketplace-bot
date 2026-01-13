@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Respondedor Marketplace</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="container">
+    <div class="header">
+      <h1>🤖 Respondedor Marketplace</h1>
+      <p class="subtitle">ASUS ROG Zephyrus M16 (2022)</p>
+    </div>
+
+    <div class="section">
+      <label for="pergunta" class="label">💬 Cole a pergunta do comprador:</label>
+      <textarea 
+        id="pergunta" 
+        class="textarea" 
+        placeholder="Ex: O notebook roda jogos pesados?"
+        rows="4"
+      ></textarea>
+    </div>
+
+    <button id="gerarBtn" class="btn btn-primary">
+      <span class="btn-text">🤖 Gerar Resposta com IA</span>
+      <span class="btn-loading" style="display: none;">⏳ Gerando...</span>
+    </button>
+
+    <div id="respostaSection" class="section" style="display: none;">
+      <label for="resposta" class="label">✅ Resposta sugerida:</label>
+      <textarea 
+        id="resposta" 
+        class="textarea textarea-resposta" 
+        rows="6"
+        readonly
+      ></textarea>
+      
+      <div class="btn-group">
+        <button id="copiarBtn" class="btn btn-success">📋 Copiar</button>
+        <button id="editarBtn" class="btn btn-secondary">✏️ Editar</button>
+        <button id="salvarBtn" class="btn btn-success" style="display: none;">💾 Salvar</button>
+      </div>
+      
+      <div id="copiadoMsg" class="message-success" style="display: none;">
+        ✅ Copiado para a área de transferência!
+      </div>
+    </div>
+
+    <div id="errorSection" class="message-error" style="display: none;">
+      <strong>❌ Erro:</strong> <span id="errorMsg"></span>
+    </div>
+
+    <div class="section history-section">
+      <h3 class="history-title">📚 Histórico (últimas 5)</h3>
+      <div id="historico" class="history-list">
+        <p class="empty-history">Nenhum histórico ainda</p>
+      </div>
+    </div>
+
+    <div class="footer">
+      <a href="options.html" target="_blank" class="link">⚙️ Configurar API Key</a>
+    </div>
+  </div>
+
+  <script src="popup.js"></script>
+</body>
+</html>
+

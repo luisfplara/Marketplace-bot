@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Configurações - Respondedor Marketplace</title>
+  <link rel="stylesheet" href="styles.css">
+  <style>
+    body {
+      min-height: 100vh;
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+
+    .options-container {
+      background: white;
+      border-radius: 12px;
+      padding: 40px;
+      max-width: 600px;
+      width: 100%;
+      box-shadow: 0 10px 40px rgba(0, 0, 0, 0.2);
+    }
+
+    .options-header {
+      text-align: center;
+      margin-bottom: 30px;
+    }
+
+    .options-header h1 {
+      color: #333;
+      font-size: 28px;
+      margin-bottom: 10px;
+    }
+
+    .options-header p {
+      color: #666;
+      font-size: 14px;
+    }
+
+    .form-group {
+      margin-bottom: 20px;
+    }
+
+    .form-label {
+      display: block;
+      color: #333;
+      font-weight: 600;
+      margin-bottom: 8px;
+      font-size: 14px;
+    }
+
+    .form-input {
+      width: 100%;
+      padding: 12px 15px;
+      border: 2px solid #e0e0e0;
+      border-radius: 8px;
+      font-size: 14px;
+      font-family: monospace;
+      transition: border-color 0.3s;
+      box-sizing: border-box;
+    }
+
+    .form-input:focus {
+      outline: none;
+      border-color: #667eea;
+    }
+
+    .help-text {
+      margin-top: 10px;
+      font-size: 13px;
+      color: #666;
+    }
+
+    .help-link {
+      color: #667eea;
+      text-decoration: none;
+      font-weight: 500;
+    }
+
+    .help-link:hover {
+      text-decoration: underline;
+    }
+
+    .btn-save {
+      width: 100%;
+      padding: 14px;
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      color: white;
+      border: none;
+      border-radius: 8px;
+      font-size: 16px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+
+    .btn-save:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 5px 15px rgba(102, 126, 234, 0.4);
+    }
+
+    .btn-save:active {
+      transform: translateY(0);
+    }
+
+    .success-message {
+      background: #d4edda;
+      border: 1px solid #c3e6cb;
+      color: #155724;
+      padding: 12px 15px;
+      border-radius: 8px;
+      margin-bottom: 20px;
+      text-align: center;
+      font-weight: 500;
+      display: none;
+    }
+  </style>
+</head>
+<body>
+  <div class="options-container">
+    <div class="options-header">
+      <h1>⚙️ Configurações</h1>
+      <p>Respondedor Marketplace</p>
+    </div>
+
+    <div id="successMessage" class="success-message">
+      ✅ API Key salva com sucesso!
+    </div>
+
+    <form id="optionsForm">
+      <div class="form-group">
+        <label for="apiKey" class="form-label">🔑 Sua API Key do Claude:</label>
+        <input 
+          type="password" 
+          id="apiKey" 
+          class="form-input"
+          placeholder="sk-ant-..."
+          autocomplete="off"
+        >
+        <div class="help-text">
+          Não tem uma API Key? 
+          <a href="https://console.anthropic.com" target="_blank" class="help-link">
+            Obtenha aqui →
+          </a>
+        </div>
+      </div>
+
+      <button type="submit" class="btn-save">
+        💾 Salvar Configurações
+      </button>
+    </form>
+
+    <div class="help-text" style="margin-top: 30px; text-align: center; border-top: 1px solid #e0e0e0; padding-top: 20px;">
+      <strong>ℹ️ Como obter sua API Key:</strong><br>
+      1. Acesse <a href="https://console.anthropic.com" target="_blank" class="help-link">console.anthropic.com</a><br>
+      2. Faça login ou crie uma conta<br>
+      3. Vá em "API Keys" e crie uma nova chave<br>
+      4. Cole a chave acima e salve
+    </div>
+  </div>
+
+  <script src="options.js"></script>
+</body>
+</html>
+
